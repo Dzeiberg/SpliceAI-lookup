@@ -1,0 +1,18 @@
+[project]
+name = "spliceai-lookup"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "bw2-annotation-utils",
+    "hail>=0.2.135",
+    "pre-commit>=4.3.0",
+    "setuptools>=80.9.0",
+    "spliceai",
+    "tensorflow>=2.20.0",
+]
+
+[tool.uv.sources]
+bw2-annotation-utils = { git = "https://github.com/Dzeiberg/annotation-utils.git", rev = "dev" }
+spliceai = { git = "https://github.com/Dzeiberg/SpliceAI.git", rev = "dev" }
