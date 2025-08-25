@@ -16,6 +16,8 @@ def download_if_necessary(gtf_gz_path, save_dir=None):
     # if the value is a gencode version id (e.g., v47), construct the URL
     if save_dir is None:
         save_dir = Path(__file__).parents[1] / "data" / "gencode"
+    else:
+        save_dir = Path(save_dir)
     save_dir.mkdir(parents=True, exist_ok=True)
     if gtf_gz_path[0] == "v" and gtf_gz_path[1:].isdigit():
         # If the path is a version number, construct the GTF file path based on the version
