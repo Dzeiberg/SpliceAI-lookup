@@ -4,7 +4,7 @@ from pathlib import Path
 import urllib.request
 
 
-def download_if_necessary(gtf_gz_path):
+def download_if_necessary(gtf_gz_path, save_dir=None):
     """
     Downloads the GTF file if the provided path is a URL.
     """
@@ -14,7 +14,8 @@ def download_if_necessary(gtf_gz_path):
     if local_gtf_gz_path.exists():
         return gtf_gz_path.resolve()
     # if the value is a gencode version id (e.g., v47), construct the URL
-    save_dir = Path(__file__).parents[1] / "data" / "gencode"
+    if save_dir is None:
+        save_dir = Path(__file__).parents[1] / "data" / "gencode"
     save_dir.mkdir(parents=True, exist_ok=True)
     if gtf_gz_path[0] == "v" and gtf_gz_path[1:].isdigit():
         # If the path is a version number, construct the GTF file path based on the version
@@ -63,9 +64,14 @@ def main():
     parser.add_argument(
         "--gtf_id_field", default="transcript_id", help="GTF ID field to use."
     )
+    parser.add_argument(
+        "--save_dir",
+        default=Path(__file__).parents[1] / "data" / "gencode",
+        help="Path to save annotation files",
+    )
 
     args = parser.parse_args()
-    fullpath = download_if_necessary(args.gtf_path)
+    fullpath = download_if_necessary(args.gtf_path, save_dir=args.save_dir)
 
     generate(
         args.mane_url,
