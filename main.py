@@ -1,5 +1,8 @@
+from SpliceAILookup.__main__ import main as spliceai_lookup  # type: ignore
+
+
 def main():
-    print("Hello from spliceai-lookup!")
+    spliceai_lookup()
 
 
 if __name__ == "__main__":

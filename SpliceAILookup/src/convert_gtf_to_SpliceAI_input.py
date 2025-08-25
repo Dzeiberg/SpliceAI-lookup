@@ -1,4 +1,6 @@
-from src.generate_transcript_annotation_json import generate_transcript_annotations
+from SpliceAILookup.src.generate_transcript_annotation_json import (
+    generate_transcript_annotations,
+)
 from .convert_annotation_json_to_SpliceAI_annotation_input_format import (
     convert_json_to_spliceai_annotation_input,
 )
@@ -25,8 +27,9 @@ def generate(
         mane_url_base, mane_summary_table_filename, ensembl_database, gtf_gz_path
     )
 
-    convert_json_to_spliceai_annotation_input(
+    annotations_filepath = convert_json_to_spliceai_annotation_input(
         annotation_json_path=json_filepath,
         gtf_id_field=gtf_id_field,
         gtf_gz_path=str(gtf_gz_path),
     )
+    return annotations_filepath

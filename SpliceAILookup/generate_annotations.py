@@ -1,5 +1,5 @@
 import argparse
-from src.convert_gtf_to_SpliceAI_input import generate
+from SpliceAILookup.src.convert_gtf_to_SpliceAI_input import generate
 from pathlib import Path
 import urllib.request
 
@@ -12,7 +12,7 @@ def download_if_necessary(gtf_gz_path, save_dir=None):
     # if the file is local and exists, return the path
     local_gtf_gz_path = Path(gtf_gz_path)
     if local_gtf_gz_path.exists():
-        return gtf_gz_path.resolve()
+        return local_gtf_gz_path.resolve()
     # if the value is a gencode version id (e.g., v47), construct the URL
     if save_dir is None:
         save_dir = Path(__file__).parents[1] / "data" / "gencode"
@@ -42,7 +42,7 @@ def download_if_necessary(gtf_gz_path, save_dir=None):
     return save_filepath.resolve()
 
 
-def main():
+def parse_args():
     parser = argparse.ArgumentParser(description="Generate annotations for SpliceAI.")
     parser.add_argument(
         "--gtf_path",
@@ -73,9 +73,18 @@ def main():
     )
 
     args = parser.parse_args()
+    return args
+
+
+def main(**kwargs):
+    if len(kwargs):
+        args = argparse.Namespace(**kwargs)
+    else:
+        args = parse_args()
+
     fullpath = download_if_necessary(args.gtf_path, save_dir=args.save_dir)
 
-    generate(
+    return generate(
         args.mane_url,
         args.mane_file,
         args.db_name,

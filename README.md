@@ -21,8 +21,24 @@ To install SpliceAI Lookup, follow these steps:
    pip install -r requirements.txt
    ```
 
-## Example Usage
+4. Download reference GRCh38 reference genome
+    ```bash
+    mkdir -p data/
+    wget -O data/hg38.fa.gz https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+    ```
 
-'''bash
-python SpliceAILookup/generate_annotations.py --gtf_path v45 --save_dir data/gencode/v45/
+## Example Usage
+Predictions can be run either by specifying the path to the SpliceAI annotations file
+```bash
+python main.py -A data/gencode/v48/gencode.48.annotation.gtf.txt.gz  -R data/hg38.fa.gz -I test/input.vcf -O test/output_test.vcf
 ```
+specifying the path to the gencode gtf file
+```bash
+python main.py --gtf_path data/gencode/v48/gencode.48.annotation.gtf.gz -R data/hg38.fa.gz -I test/input.vcf -O test/output_test.vcf
+```
+or by specifying the gencode version from which the annotation file will be generated
+```bash
+python main.py --gtf_path v48 --save_dir data/gencode/v48/gencode.48.annotation.gtf.txt.gz -R /data/dbs/gencode/hg38.fa.gz -I test/input.vcf -O test/output_test.vcf
+```
+
+Note, generating the SpliceAI annotation file from the Gencode gtf file is time intensive, so pass the SpliceAI annotation file if possible.
